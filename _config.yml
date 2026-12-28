@@ -12,7 +12,7 @@ site_theme               : "dark"
 title                    : "William J. Zeng"
 title_separator          : "-"
 name                     : &name "William J. Zeng"
-description              : &description "personal description"
+description              : &description "Personal website of William J. Zeng, a research analyst at the Federal Reserve Bank of New York. Research, projects, and writing."
 url                      : https://williamjzeng.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "WilliamJZeng/WilliamJZeng.github.io"
@@ -22,7 +22,7 @@ repository               : "WilliamJZeng/WilliamJZeng.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : # Filename of a square photo in /images/, e.g. "profile.png". Blank shows no photo.
   name             : "William J. Zeng"
   location         : "NY, NY"
   employer         : "Federal Reserve Bank of New York"
@@ -117,7 +117,7 @@ staticman:
       options:
         format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
 atom_feed:
-  hide                   : true     # change to true to hide the RSS feed in the footer
+  hide                   : false    # change to true to hide the RSS feed in the footer
   path                   : # blank (default) uses feed.xml
 
 
@@ -171,6 +171,7 @@ exclude:
   - Capfile
   - config
   - Dockerfile
+  - docker-compose.yaml
   - Gemfile
   - Gruntfile.js
   - gulpfile.js
@@ -179,7 +180,6 @@ exclude:
   - log
   - node_modules
   - package.json*
-  - _posts
   - Rakefile
   - README
   - _teaching
@@ -220,9 +220,6 @@ collections:
   publications:
     output: true
     permalink: /:collection/:path/
-  personal_projects:
-    output: true
-    permalink: /:collection/:path/
   # talks:
   #   output: true
   #   permalink: /:collection/:path/
@@ -231,16 +228,16 @@ collections:
 # These settings control how pages and collections are included in the site
 defaults:
   # _posts
-  # - scope:
-  #     path: ""
-  #     type: posts
-  #   values:
-  #     layout: single
-  #     author_profile: true
-  #     read_time: true
-  #     comments: true
-  #     share: true
-  #     related: true
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      permalink: /blog/:year/:month/:title/
+      author_profile: true
+      read_time: true
+      comments: false
+      share: true
   # _pages
   - scope:
       path: ""
@@ -266,15 +263,6 @@ defaults:
       author_profile: true
       share: true
       comments: false
-  # _personal_projects
-  - scope:
-      path: ""
-      type: personal_projects
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
   # _talks
   # - scope:
   #     path: ""
@@ -327,9 +315,10 @@ whitelist:
 #  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
 #  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
 #  - <base_path/my-awesome-category/index.html ~> path: /
+# Posts are organized by tag only, so category links are turned off.
 category_archive:
-  type: liquid
-  path: /categories/
+  type:
+  path:
 tag_archive:
   type: liquid
   path: /tags/

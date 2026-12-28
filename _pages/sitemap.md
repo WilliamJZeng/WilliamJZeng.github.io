@@ -11,7 +11,9 @@ A list of all the posts and pages found on the site. For you robots out there, t
 
 <h1>Pages</h1>
 {% for post in site.pages %}
+  {% if post.title and post.url != "/404.html" %}
   {% include archive-single.html %}
+  {% endif %}
 {% endfor %}
 
 <h1>Posts</h1>
@@ -22,7 +24,7 @@ A list of all the posts and pages found on the site. For you robots out there, t
 {% capture written_label %}'None'{% endcapture %}
 
 {% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
+{% unless collection.output == false or collection.label == "posts" or collection.docs.size == 0 %}
   {% capture label %}{{ collection.label }}{% endcapture %}
   {% if label != written_label %}
   <h2>{{ label | capitalize }}</h2>

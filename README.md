@@ -10,8 +10,8 @@ Research Analyst at the Federal Reserve Bank of New York, focusing on high-frequ
 
 ## Website Sections
 
+- **Blog**: Posts, with tags and an RSS feed
 - **Publications**: Research publications and blog posts
-- **Personal Projects**: Interactive visualizations and technical projects
 - **CV**: Curriculum vitae with education, work experience, and skills
 
 ## Local Development
@@ -66,12 +66,36 @@ Access at `http://localhost:4000`
 - `_data/navigation.yml` - Top navigation menu
 - `_pages/` - Static pages (About, CV, etc.)
 - `_publications/` - Publication markdown files
-- `_personal_projects/` - Personal project markdown files
 - `assets/js/` - JavaScript files for interactive features
-- `files/` - PDFs and other downloadable files
+- `_posts/` - Blog posts
+- `files/` - PDFs and other downloadable files (create it when you need it)
 - `images/` - Site images and icons
 
 ## Adding Content
+
+### Blog Posts
+
+Create a file named `_posts/YYYY-MM-DD-your-title.md`:
+
+```yaml
+---
+title: "Post Title"
+date: YYYY-MM-DD
+tags:
+  - economics
+---
+The first paragraph is used as the preview on the blog page and in search results.
+
+The rest of the post goes here.
+```
+
+Start with a plain paragraph. If a post opens with an image or heading instead, add an `excerpt: "..."` line at the top for the preview.
+
+The post appears at `/blog/YYYY/MM/your-title/`, on the blog page, and in the RSS feed. Posts dated in the future are published immediately.
+
+Keep unfinished posts in `_drafts/`, which git ignores, and preview them with `bundle exec jekyll serve --drafts`.
+
+**This repository is public.** Anything committed here can be read by anyone, including in the git history after it is deleted, so never commit a private post.
 
 ### Publications
 
@@ -90,23 +114,6 @@ link: 'https://url-to-publication'
 Optional description text.
 ```
 
-### Personal Projects
-
-Create a new markdown file in `_personal_projects/`:
-
-```yaml
----
-title: "Project Title"
-excerpt: "Brief description"
-collection: personal_projects
----
-Project content here.
-```
-
-**Note:** For interactive JavaScript projects, place JavaScript in external files under `assets/js/` and reference them with:
-```html
-<script src="{{ '/assets/js/your-script.js' | relative_url }}"></script>
-```
 
 ## Deployment
 

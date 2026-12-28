@@ -353,13 +353,45 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
    Hide the following elements on print
    ========================================================================== */
 
+   .print-only {
+     display: none;
+   }
+
    @media print {
+    .print-only {
+      display: block;
+    }
+
     .masthead,
     .toc,
     .page__share,
     .page__related,
     .ads,
-    .page__footer {
+    .page__footer,
+    .sidebar {
       display: none;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      padding-top: 0;
+    }
+
+    // Always print dark text on white, whichever theme is active
+    :root,
+    html[data-theme="dark"] {
+      --global-bg-color: #fff;
+      --global-text-color: #000;
+      --global-link-color: #000;
+    }
+
+    .archive,
+    .page {
+      float: none;
+      width: 100%;
+      padding: 0;
     }
   }
