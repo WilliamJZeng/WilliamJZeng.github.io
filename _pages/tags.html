@@ -8,11 +8,26 @@ description: "Blog posts by William J. Zeng, grouped by tag."
 
 {% include base_path %}
 
-{% assign tags = site.tags | sort %}
-{% for tag in tags %}
-  <h2 id="{{ tag[0] | slugify }}" class="archive__subtitle">{{ tag[0] }}</h2>
-  {% for post in tag[1] %}
-    {% include archive-single.html %}
+{% comment %}
+  Group by slug so that "Economics" and "economics" share a section, and turn
+  tags into text first because YAML reads a tag like 2024 as a number.
+{% endcomment %}
+{% capture slugs %}{% for tag in site.tags %}{{ tag[0] | append: "" | slugify }}|{% endfor %}{% endcapture %}
+{% assign slugs = slugs | split: "|" | sort | uniq %}
+{% for slug in slugs %}
+  {% assign shown = false %}
+  {% for post in site.posts %}
+    {% for tag in post.tags %}
+      {% assign tag_slug = tag | append: "" | slugify %}
+      {% if tag_slug == slug %}
+        {% unless shown %}
+          <h2 id="{{ slug }}" class="archive__subtitle">{{ tag }}</h2>
+          {% assign shown = true %}
+        {% endunless %}
+        {% include archive-single.html %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
   {% endfor %}
 {% else %}
   <p>No tagged posts yet.</p>

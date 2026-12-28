@@ -1,0 +1,2 @@
+# Post previews end at the first blank line, which only works with LF line endings
+*.md text eol=lf

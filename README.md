@@ -89,6 +89,8 @@ The first paragraph is used as the preview on the blog page and in search result
 The rest of the post goes here.
 ```
 
+Start with a plain paragraph. If a post opens with an image or heading instead, add an `excerpt: "..."` line at the top for the preview.
+
 The post appears at `/blog/YYYY/MM/your-title/`, on the blog page, and in the RSS feed. Posts dated in the future are published immediately.
 
 Keep unfinished posts in `_drafts/`, which git ignores, and preview them with `bundle exec jekyll serve --drafts`.

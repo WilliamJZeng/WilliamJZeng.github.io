@@ -381,7 +381,7 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
     }
 
     // Always print dark text on white, whichever theme is active
-    html,
+    :root,
     html[data-theme="dark"] {
       --global-bg-color: #fff;
       --global-text-color: #000;

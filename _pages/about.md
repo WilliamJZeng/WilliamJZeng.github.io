@@ -16,8 +16,8 @@ I'm interested in high-frequency shock identification, international finance, an
 
 ## Selected writing
 
-{% for post in site.publications %}
-* [{{ post.title }}]({{ post.link }}), *{{ post.venue }}*, {{ post.date | date: "%B %Y" }}
+{% for post in site.publications reversed %}
+* [{{ post.title }}]({{ post.link | default: post.url }}), *{{ post.venue }}*, {{ post.date | date: "%B %Y" }}
 {%- endfor %}
 
 See also my [blog](/blog/) and [CV](/cv/).
