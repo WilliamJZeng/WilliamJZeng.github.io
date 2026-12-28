@@ -12,7 +12,6 @@ Research Analyst at the Federal Reserve Bank of New York, focusing on high-frequ
 
 - **Blog**: Posts, with tags and an RSS feed
 - **Publications**: Research publications and blog posts
-- **Personal Projects**: Interactive visualizations and technical projects
 - **CV**: Curriculum vitae with education, work experience, and skills
 
 ## Local Development
@@ -115,6 +114,8 @@ Optional description text.
 ```
 
 ### Personal Projects
+
+This section is hidden while it has no projects. To bring it back, remove `published: false` from `_pages/personal_projects.html` and uncomment its link in `_data/navigation.yml`.
 
 Create a new markdown file in `_personal_projects/`:
 

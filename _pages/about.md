@@ -20,4 +20,4 @@ I'm interested in high-frequency shock identification, international finance, an
 * [{{ post.title }}]({{ post.link }}), *{{ post.venue }}*, {{ post.date | date: "%B %Y" }}
 {%- endfor %}
 
-See also my [blog](/blog/), [personal projects](/personal_projects/), and [CV](/cv/).
+See also my [blog](/blog/) and [CV](/cv/).

@@ -22,7 +22,7 @@ repository               : "WilliamJZeng/WilliamJZeng.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : # Filename of a square photo in /images/, e.g. "profile.png". Blank shows no photo.
   name             : "William J. Zeng"
   location         : "NY, NY"
   employer         : "Federal Reserve Bank of New York"
