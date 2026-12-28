@@ -4,8 +4,6 @@ excerpt: "Interactive visualization of random walks with adjustable parameters"
 collection: personal_projects
 ---
 
-## Random Walk Visualizer
-
 An interactive tool to visualize one-dimensional and two-dimensional random walks with customizable parameters.
 
 <style>
@@ -59,7 +57,7 @@ An interactive tool to visualize one-dimensional and two-dimensional random walk
     gap: 10px;
   }
 
-  button {
+  .button-group button {
     padding: 10px 20px;
     font-size: 14px;
     border: none;
@@ -70,11 +68,11 @@ An interactive tool to visualize one-dimensional and two-dimensional random walk
     transition: background-color 0.2s;
   }
 
-  button:hover {
+  .button-group button:hover {
     background-color: #357abd;
   }
 
-  button:disabled {
+  .button-group button:disabled {
     background-color: #555;
     color: #999;
     cursor: not-allowed;
@@ -85,6 +83,9 @@ An interactive tool to visualize one-dimensional and two-dimensional random walk
     background-color: #1a1a1a;
     border-radius: 5px;
     display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    height: auto;
     margin: 20px auto;
   }
 
@@ -147,16 +148,16 @@ An interactive tool to visualize one-dimensional and two-dimensional random walk
 
 <script src="{{ '/assets/js/random-walk.js' | relative_url }}"></script>
 
-### About Random Walks
+## About Random Walks
 A random walk is a mathematical process that describes a path consisting of a succession of random steps.
 
-#### 1D Random Walk
+### 1D Random Walk
 In a one-dimensional random walk, each step moves either left or right along a line with equal probability.
 
-#### 2D Random Walk
+### 2D Random Walk
 In a two-dimensional random walk, each step moves in a random direction in the plane. The direction is uniformly distributed over all angles.
 
-### Features
+## Features
 
 - **Adjustable Parameters**: Control the number of simultaneous walks, step size, animation speed, and maximum steps
 - **Multiple Dimensions**: Switch between 1D and 2D random walks

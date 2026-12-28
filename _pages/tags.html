@@ -1,0 +1,19 @@
+---
+layout: archive
+title: "Posts by Tag"
+permalink: /tags/
+author_profile: true
+description: "Blog posts by William J. Zeng, grouped by tag."
+---
+
+{% include base_path %}
+
+{% assign tags = site.tags | sort %}
+{% for tag in tags %}
+  <h2 id="{{ tag[0] | slugify }}" class="archive__subtitle">{{ tag[0] }}</h2>
+  {% for post in tag[1] %}
+    {% include archive-single.html %}
+  {% endfor %}
+{% else %}
+  <p>No tagged posts yet.</p>
+{% endfor %}

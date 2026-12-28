@@ -247,6 +247,11 @@
     white-space: nowrap;
   }
 
+  // Location and employer can be long, so wrap them instead of cutting them off
+  li.author__desktop {
+    white-space: normal;
+  }
+
   a {
     display: block;
     margin-bottom: 5px;
