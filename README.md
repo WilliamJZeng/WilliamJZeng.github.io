@@ -66,7 +66,6 @@ Access at `http://localhost:4000`
 - `_data/navigation.yml` - Top navigation menu
 - `_pages/` - Static pages (About, CV, etc.)
 - `_publications/` - Publication markdown files
-- `_personal_projects/` - Personal project markdown files
 - `assets/js/` - JavaScript files for interactive features
 - `_posts/` - Blog posts
 - `files/` - PDFs and other downloadable files (create it when you need it)
@@ -113,25 +112,6 @@ link: 'https://url-to-publication'
 Optional description text.
 ```
 
-### Personal Projects
-
-This section is hidden while it has no projects. To bring it back, remove `published: false` from `_pages/personal_projects.html` and uncomment its link in `_data/navigation.yml`.
-
-Create a new markdown file in `_personal_projects/`:
-
-```yaml
----
-title: "Project Title"
-excerpt: "Brief description"
-collection: personal_projects
----
-Project content here.
-```
-
-**Note:** For interactive JavaScript projects, place JavaScript in external files under `assets/js/` and reference them with:
-```html
-<script src="{{ '/assets/js/your-script.js' | relative_url }}"></script>
-```
 
 ## Deployment
 
